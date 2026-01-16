@@ -18,13 +18,11 @@ public class DetailReceiptBUS {
     }
 
     public void insertCTPN(DetailReceiptDTO ctpn) {
-        // Tự động tính thành tiền nếu chưa có
         if (ctpn.getThanhTien() == 0) {
             ctpn.setThanhTien(ctpn.getDonGia() * ctpn.getSoLuong());
         }
         
         detailDAO.insert(ctpn);
-        // Không nhất thiết phải add vào dsctpn ngay nếu chưa load theo mã PN
     }
 
     public void deleteCTPN(String maPN) {
@@ -33,7 +31,6 @@ public class DetailReceiptBUS {
     }
     
     public void updateCTPN(DetailReceiptDTO ctpn) {
-        // Tính lại thành tiền
         ctpn.setThanhTien(ctpn.getDonGia() * ctpn.getSoLuong());
         
         detailDAO.update(ctpn);

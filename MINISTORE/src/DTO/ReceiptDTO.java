@@ -6,7 +6,7 @@ public class ReceiptDTO {
     private String maPN;
     private Date ngayTao;
     private String nguoiTao;
-    private String maNCC; // Thêm trường này vì trong DB có cột 'mancc'
+    private String maNCC;
     private int tongTien;
 
     public ReceiptDTO() {

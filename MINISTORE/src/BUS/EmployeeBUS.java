@@ -13,13 +13,12 @@ public class EmployeeBUS {
     }
 
     public void docNV() {
-        // Luôn đọc mới từ DB
         dsnv = nvDAO.selectAll();
     }
 
     public void insertNV(EmployeeDTO nv) {
         nvDAO.insert(nv);
-        docNV(); // Reload lại để lấy ID mới
+        docNV();
     }
 
     public void updateNV(EmployeeDTO nv) {

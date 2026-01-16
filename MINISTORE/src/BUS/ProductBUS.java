@@ -52,19 +52,15 @@ public class ProductBUS {
         return null;
     }
     
-    // --- HÀM BỊ THIẾU GÂY LỖI ---
     public boolean checkMaSP(String maSP) {
         if (dssp == null) docSP();
         for (ProductDTO sp : dssp) {
-            // Nếu tìm thấy mã trùng -> Trả về false (Không hợp lệ để thêm mới)
             if (sp.getMaSP().equalsIgnoreCase(maSP)) {
                 return false; 
             }
         }
-        return true; // Không trùng -> True (Hợp lệ)
+        return true; 
     }
-    // -----------------------------
-    
     public void updateSoLuong(String maSP, int slThayDoi) {
         for (ProductDTO sp : dssp) {
             if (sp.getMaSP().equals(maSP)) {
@@ -76,7 +72,6 @@ public class ProductBUS {
         }
     }
     
-    // Lấy danh sách loại (Dùng cho ComboBox ở GUI) - Đã chuẩn hóa chữ HOA
     public String[] getDSLoai() {
         if (dssp == null) docSP();
         Set<String> listLoai = new HashSet<>();
@@ -89,7 +84,6 @@ public class ProductBUS {
         return listLoai.toArray(new String[0]);
     }
     
-    // Lấy loại của 1 sản phẩm cụ thể (Dùng cho PromotionBUS) - Đã chuẩn hóa chữ HOA
     public String getProductCategory(String maSP) {
         ProductDTO sp = getByMaSP(maSP);
         if (sp != null && sp.getLoaiSP() != null) {

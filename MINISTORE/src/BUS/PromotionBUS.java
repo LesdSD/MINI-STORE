@@ -22,22 +22,18 @@ public class PromotionBUS {
     public boolean checkMaKM(String ma) { if(dskm==null) docKM(); for(PromotionDTO k:dskm) if(k.getMaKM().equals(ma)) return false; return true;}
     public PromotionDTO getPromotionByMaKM(String ma) { if(dskm==null) docKM(); for(PromotionDTO k:dskm) if(k.getMaKM().equals(ma)) return k; return null;}
 
-    // --- LOGIC LỌC KHUYẾN MÃI ---
     public ArrayList<PromotionDTO> filterApplicablePromotions(long tongTien, CustomerDTO customer, ArrayList<DetailBillDTO> gioHang) {
         ArrayList<PromotionDTO> valid = new ArrayList<>();
         Date today = new Date();
         if (dskm == null) docKM();
 
         for (PromotionDTO km : dskm) {
-            // 1. Check Ngày
             if (km.getTinhTrang().equals("Đang diễn ra") && 
                (km.getNgayBD().before(today) || isSameDay(km.getNgayBD(), today)) && 
                (km.getNgayKT().after(today) || isSameDay(km.getNgayKT(), today))) {
                 
                 // 2. Check Tiền
                 if (tongTien >= km.getDieuKien()) {
-                    // 3. Check Hạng KH & Sản phẩm
-                    // QUAN TRỌNG: Gọi hàm checkProduct (tên ngắn gọn)
                     if (checkCustomer(km.getDieuKienDoiTuong(), customer) && checkProduct(km.getDieuKienSanPham(), km.getDieuKienCombo(), gioHang)) {
                         valid.add(km);
                     }
@@ -65,7 +61,6 @@ public class PromotionBUS {
         return curRank.equalsIgnoreCase(reqRank);
     }
 
-    // ĐÃ ĐỔI TÊN HÀM TỪ checkProductCondition THÀNH checkProduct ĐỂ KHỚP VỚI LỜI GỌI
     private boolean checkProduct(String reqCat, String reqCombo, ArrayList<DetailBillDTO> gioHang) {
         // Combo
         if (reqCombo != null && !reqCombo.equals("NONE") && !reqCombo.isEmpty()) {

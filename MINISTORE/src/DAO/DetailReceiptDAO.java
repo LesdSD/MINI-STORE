@@ -30,15 +30,13 @@ public class DetailReceiptDAO {
                 String tenSP = rs.getString("tensp");
                 String loaiSP = rs.getString("loaisp");
                 
-                // --- SỬA ĐỔI TẠI ĐÂY (INT -> LONG) ---
-                long donGia = rs.getLong("dongia"); // Lấy BIGINT từ DB
+                long donGia = rs.getLong("dongia"); 
                 int soLuong = rs.getInt("soluong");
                 String donVi = rs.getString("donvi");
                 
-                // Tính thành tiền (long * int = long)
                 long thanhTien = donGia * soLuong;
                 
-                // Constructor này phải khớp với DTO bạn vừa sửa (có long)
+
                 DetailReceiptDTO p = new DetailReceiptDTO(maPNCu, maNCC, maSP, tenSP, loaiSP, donGia, soLuong, donVi, thanhTien);
                 result.add(p);
             }
@@ -64,7 +62,6 @@ public class DetailReceiptDAO {
             ps.setString(4, detailReceipt.getTenSP());
             ps.setString(5, detailReceipt.getLoaiSP());
             
-            // --- SỬA ĐỔI TẠI ĐÂY (setLong) ---
             ps.setLong(6, detailReceipt.getDonGia()); 
             
             ps.setInt(7, detailReceipt.getSoLuong());
@@ -91,13 +88,11 @@ public class DetailReceiptDAO {
             ps.setString(2, detailReceipt.getTenSP());
             ps.setString(3, detailReceipt.getLoaiSP());
             
-            // --- SỬA ĐỔI TẠI ĐÂY (setLong) ---
             ps.setLong(4, detailReceipt.getDonGia());
             
             ps.setInt(5, detailReceipt.getSoLuong());
             ps.setString(6, detailReceipt.getDonVi());
             
-            // WHERE clause
             ps.setString(7, detailReceipt.getMaPN());
             ps.setString(8, detailReceipt.getMaSP());
             

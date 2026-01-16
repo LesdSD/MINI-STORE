@@ -18,12 +18,10 @@ public class BillDAO {
         Connection conn = null;
         try {
             conn = ConnectDB.getConnection();
-            // Lấy thêm 2 cột mới tienGiam, maKM
             String sql = "SELECT * FROM bill"; 
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                // SỬ DỤNG CONSTRUCTOR ĐẦY ĐỦ (9 THAM SỐ)
                 BillDTO bill = new BillDTO(
                     rs.getInt("mahd"),
                     rs.getString("makh"),
@@ -32,8 +30,8 @@ public class BillDAO {
                     rs.getInt("tongtien"),
                     rs.getLong("tienMat"), 
                     rs.getLong("tienCK"),
-                    rs.getLong("tienGiam"), // Lấy tiền giảm
-                    rs.getString("maKM")    // Lấy mã khuyến mãi
+                    rs.getLong("tienGiam"),
+                    rs.getString("maKM") 
                 );
                 result.add(bill);
             }
@@ -55,7 +53,6 @@ public class BillDAO {
             ps.setInt(1, maHD);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                // SỬ DỤNG CONSTRUCTOR ĐẦY ĐỦ (9 THAM SỐ)
                 result = new BillDTO(
                     rs.getInt("mahd"),
                     rs.getString("makh"),
@@ -64,8 +61,8 @@ public class BillDAO {
                     rs.getInt("tongtien"),
                     rs.getLong("tienMat"),
                     rs.getLong("tienCK"),
-                    rs.getLong("tienGiam"), // Lấy tiền giảm
-                    rs.getString("maKM")    // Lấy mã khuyến mãi
+                    rs.getLong("tienGiam"),
+                    rs.getString("maKM")  
                 );
             }
         } catch (SQLException e) {
@@ -76,13 +73,11 @@ public class BillDAO {
         return result;
     }
 
-    // --- INSERT (ĐÃ CHUẨN) ---
     public int insert(BillDTO bill) {
         int result = 0;
         Connection conn = null;
         try {
             conn = ConnectDB.getConnection();
-            // Thêm tienMat, tienCK, tienGiam, maKM vào SQL
             String sql = "INSERT INTO bill(mahd, makh, ngaytao, nguoitao, tongtien, tienMat, tienCK, tienGiam, maKM) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, bill.getMaHD());
@@ -92,8 +87,8 @@ public class BillDAO {
             ps.setInt(5, bill.getTongTien());
             ps.setLong(6, bill.getTienMat()); 
             ps.setLong(7, bill.getTienCK());  
-            ps.setLong(8, bill.getTienGiam()); // Mới
-            ps.setString(9, bill.getMaKM());   // Mới
+            ps.setLong(8, bill.getTienGiam());
+            ps.setString(9, bill.getMaKM());  
             
             result = ps.executeUpdate();
         } catch (SQLException e) {
@@ -104,7 +99,6 @@ public class BillDAO {
         return result;
     }
 
-    // --- UPDATE (ĐÃ CHUẨN) ---
     public int update(BillDTO bill) {
         int result = 0;
         Connection conn = null;

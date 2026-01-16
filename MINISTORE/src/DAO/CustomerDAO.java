@@ -13,8 +13,6 @@ public class CustomerDAO {
             PreparedStatement ps = conn.prepareStatement("SELECT * FROM khachhang");
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                // Database lưu số (int), nhưng DTO dùng String nên ta ép kiểu sang String
-                // String.valueOf(rs.getInt("makh")) giúp lấy số 1, 2... thành chuỗi "1", "2"
                 result.add(new CustomerDTO(
                     String.valueOf(rs.getInt("makh")), 
                     rs.getString("hokh"), rs.getString("tenkh"), 
@@ -28,7 +26,7 @@ public class CustomerDAO {
     public CustomerDTO selectById(String id) {
         try (Connection conn = ConnectDB.getConnection()) {
             PreparedStatement ps = conn.prepareStatement("SELECT * FROM khachhang WHERE makh=?");
-            ps.setInt(1, Integer.parseInt(id)); // Chuyển chuỗi id thành số để tìm
+            ps.setInt(1, Integer.parseInt(id));
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 return new CustomerDTO(
@@ -41,10 +39,8 @@ public class CustomerDAO {
         return null;
     }
 
-    // --- SỬA LẠI HÀM INSERT (QUAN TRỌNG) ---
     public int insert(CustomerDTO kh) {
         try (Connection conn = ConnectDB.getConnection()) {
-            // Bỏ cột 'makh' trong câu lệnh INSERT
             String sql = "INSERT INTO khachhang(hokh, tenkh, sdt, tongchitieu, loaiKH) VALUES (?,?,?,?,?)";
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, kh.getHoKH()); 
@@ -69,7 +65,6 @@ public class CustomerDAO {
             ps.setLong(4, kh.getTongChiTieu()); 
             ps.setString(5, kh.getLoaiKH()); 
             
-            // Chuyển mã KH về số nguyên để tìm
             ps.setInt(6, Integer.parseInt(kh.getMaKH()));
             return ps.executeUpdate();
         } catch (Exception e) { return 0; }

@@ -1,7 +1,7 @@
 package DTO;
 
 public class DetailSupplierDTO {
-    private String id;      // Tên biến chữ thường
+    private String id;
     private String ten;
     private String diaChi;
     private String sdt;
@@ -17,7 +17,7 @@ public class DetailSupplierDTO {
         this.sdt = sdt;
     }
 
-    // Getter viết chuẩn camelCase: getId, getTen...
+    // // Getters, Setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

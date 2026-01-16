@@ -9,17 +9,15 @@ package DTO;
  * @author tranl
  */
 public class CustomerDTO {
-    // Attributes
+    //Attributes
     private String maKH, hoKH, tenKH, sdt;
     private long tongChiTieu;
     private String loaiKH; // Thêm biến này để lưu dữ liệu từ Database
     
-    // Constructor không tham số
+    //Constructor
     public CustomerDTO(){
         super();
     }
-    
-    // Constructor đầy đủ (6 tham số - Khớp với CustomerDAO)
     public CustomerDTO(String maKH, String hoKH, String tenKH, String sdt, long tongChiTieu, String loaiKH) {
         this.maKH = maKH;
         this.hoKH = hoKH;
@@ -29,8 +27,7 @@ public class CustomerDTO {
         this.loaiKH = loaiKH;
     }
     
-    // --- GETTERS & SETTERS ---
-
+    // Getters, Setters
     public String getMaKH() {
         return maKH;
     }

@@ -100,7 +100,6 @@ public class DetailBillDAO {
         return result;
     }
 
-    // Hàm cho thống kê Top sản phẩm bán chạy
     public ArrayList<TopProductDTO> getTopProduct() {
         ArrayList<TopProductDTO> result = new ArrayList<>();
         Connection conn = null;

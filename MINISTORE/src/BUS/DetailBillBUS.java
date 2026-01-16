@@ -2,7 +2,7 @@ package BUS;
 
 import DAO.DetailBillDAO;
 import DTO.DetailBillDTO;
-import DTO.TopProductDTO; // Đã đổi tên class
+import DTO.TopProductDTO;
 import java.util.ArrayList;
 
 public class DetailBillBUS {

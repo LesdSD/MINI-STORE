@@ -12,7 +12,6 @@ public class EmployeeDAO {
             PreparedStatement ps = conn.prepareStatement("SELECT * FROM nhanvien");
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                // Chuyển int từ DB thành String cho DTO
                 String maNV = String.valueOf(rs.getInt("manv"));
                 result.add(new EmployeeDTO(
                     maNV, 
@@ -27,7 +26,6 @@ public class EmployeeDAO {
         return result;
     }
 
-    // --- SỬA INSERT: KHÔNG TRUYỀN MÃ NV ---
     public int insert(EmployeeDTO nv) {
         try (Connection conn = ConnectDB.getConnection()) {
             String sql = "INSERT INTO nhanvien(ho, ten, gioitinh, sdt, diachi) VALUES (?,?,?,?,?)";
@@ -50,7 +48,6 @@ public class EmployeeDAO {
             ps.setString(3, nv.getGioiTinh());
             ps.setString(4, nv.getSDT());
             ps.setString(5, nv.getDiaChi());
-            // Chuyển String mã NV về int để tìm trong DB
             ps.setInt(6, Integer.parseInt(nv.getMaNV()));
             return ps.executeUpdate();
         } catch (Exception e) { return 0; }

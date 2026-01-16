@@ -24,7 +24,6 @@ public class DetailReceiptDTO {
     }
 
     // Constructor
-    // ĐÃ SỬA: Chuyển tham số donGia và thanhTien từ 'int' sang 'long'
     public DetailReceiptDTO(String maPN, String maNCC, String maSP, String tenSP, String loaiSP, long donGia, int soLuong, String donVi, long thanhTien) {
         this.maPN = maPN;
         this.maNCC = maNCC;

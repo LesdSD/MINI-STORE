@@ -3,7 +3,7 @@ package DTO;
 public class TopProductDTO {
     private String maSP;
     private int daBan;
-    private int donGia; // Hoặc doanhThu tùy logic thống kê
+    private int donGia; 
 
     public TopProductDTO() {
         super();

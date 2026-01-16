@@ -11,7 +11,6 @@ import java.util.Objects;
  * @author tranl
  */
 public class AccountDTO {
-    // Attributes
     private String fullName, userName, passWord, role, email;
     private int status;
     public AccountDTO() {

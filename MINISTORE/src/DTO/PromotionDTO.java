@@ -13,22 +13,20 @@ import java.util.Date;
 public class PromotionDTO {
     // Attributes
     private String maKM, chuongTrinh, tinhTrang;
-    private long dieuKien;    // Số tiền đơn hàng tối thiểu
-    private long giamToiDa;   // <--- Số tiền giảm tối đa
+    private long dieuKien; 
+    private long giamToiDa;
     private int phanTram;
     private Date ngayBD, ngayKT;
 
-    // --- THÊM CÁC THUỘC TÍNH ĐIỀU KIỆN MỚI ---
-    private String dieuKienDoiTuong; // Ví dụ: BẠC, VÀNG, KIM CƯƠNG
-    private String dieuKienSanPham;  // Ví dụ: DO VSCN, NUOC NGOT
-    private String dieuKienCombo;    // Ví dụ: SP001+SP002
-    // ------------------------------------------
+    private String dieuKienDoiTuong;
+    private String dieuKienSanPham; 
+    private String dieuKienCombo;  
 
     public PromotionDTO() {
         super();
     }
     
-    // Constructors (Đã thêm 3 thuộc tính mới)
+    // Constructors
     public PromotionDTO(String maKM, String chuongTrinh, long dieuKien, long giamToiDa, int phanTram, Date ngayBD, Date ngayKT, String tinhTrang, String dieuKienDoiTuong, String dieuKienSanPham, String dieuKienCombo) {
         super();
         this.maKM = maKM;
@@ -39,14 +37,12 @@ public class PromotionDTO {
         this.ngayBD = ngayBD;
         this.ngayKT = ngayKT;
         this.tinhTrang = tinhTrang;
-        
-        // Gán giá trị cho 3 thuộc tính mới
         this.dieuKienDoiTuong = dieuKienDoiTuong;
         this.dieuKienSanPham = dieuKienSanPham;
         this.dieuKienCombo = dieuKienCombo;
     }
     
-    // Getters, Setters (Các hàm cũ giữ nguyên)
+    // Getters, Setters
     public String getMaKM() {
         return maKM;
     }
@@ -111,8 +107,6 @@ public class PromotionDTO {
         this.tinhTrang = tinhTrang;
     }
     
-    // --- GETTER/SETTER CHO CÁC THUỘC TÍNH MỚI ---
-    
     public String getDieuKienDoiTuong() {
         return dieuKienDoiTuong;
     }
@@ -136,8 +130,6 @@ public class PromotionDTO {
     public void setDieuKienCombo(String dieuKienCombo) {
         this.dieuKienCombo = dieuKienCombo;
     }
-    // -----------------------------------------------
-    
     // Method
     @Override
     public String toString() {

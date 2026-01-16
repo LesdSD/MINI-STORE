@@ -7,7 +7,6 @@ import java.util.ArrayList;
 public class DetailSupplierBUS {
     
     public ArrayList<DetailSupplierDTO> dsncc;
-    // Đảm bảo DetailSupplierDAO đã được tạo và có hàm getInstance()
     private final DetailSupplierDAO nccDAO = DetailSupplierDAO.getInstance();
 
     public DetailSupplierBUS() {
@@ -29,7 +28,6 @@ public class DetailSupplierBUS {
     public void updateNCC(DetailSupplierDTO ncc) {
         nccDAO.update(ncc); 
         for (int i = 0; i < dsncc.size(); i++) {
-            // Sử dụng .getId() để khớp với DTO mới
             if (dsncc.get(i).getId().equals(ncc.getId())) {
                 dsncc.set(i, ncc);
                 break;

@@ -22,21 +22,19 @@ public class AccountBUS {
     }
     
     public AccountDTO checkLogin(String user, String pass) {
-        // Đảm bảo dữ liệu đã được load
         if (dsac == null) docAC();
 
         for (AccountDTO acc : dsac) {
             if (acc.getUserName().equals(user)) {
-                // Kiểm tra mật khẩu (BCrypt)
                 if (BCrypt.checkpw(pass, acc.getPassWord())) {
-                    if (acc.getStatus() == 1) { // 1 là hoạt động
+                    if (acc.getStatus() == 1) {
                         return acc;
                     }
                 }
-                return null; // Sai mật khẩu hoặc tài khoản bị khóa
+                return null;
             }
         }
-        return null; // Không tìm thấy user
+        return null;
     }
     
     public void insertAC(AccountDTO ac) {

@@ -97,7 +97,7 @@ public class AccountDAO {
             String sql = "UPDATE account SET fullname=?, password=?, role=?, status=?, email=? WHERE username=?";
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, ac.getFullName());
-            ps.setString(2, ac.getPassWord()); // Cập nhật cả mật khẩu nếu có thay đổi
+            ps.setString(2, ac.getPassWord());
             ps.setString(3, ac.getRole());
             ps.setInt(4, ac.getStatus());
             ps.setString(5, ac.getEmail());

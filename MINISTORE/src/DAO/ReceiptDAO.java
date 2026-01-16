@@ -6,7 +6,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.sql.Date; 
 
 public class ReceiptDAO {
 
@@ -28,7 +27,7 @@ public class ReceiptDAO {
                     rs.getString("mapn"),
                     rs.getDate("ngaytao"),
                     rs.getString("nguoitao"),
-                    rs.getString("mancc"), // Đã thêm lấy mã NCC
+                    rs.getString("mancc"),
                     rs.getInt("tongtien")
                 );
                 result.add(p);
@@ -73,7 +72,6 @@ public class ReceiptDAO {
         Connection conn = null;
         try {
             conn = ConnectDB.getConnection();
-            // Đã thêm mancc vào câu lệnh INSERT
             String sql = "INSERT INTO receipt(mapn, ngaytao, nguoitao, mancc, tongtien) VALUES (?, ?, ?, ?, ?)";
             PreparedStatement ps = conn.prepareStatement(sql);
             
@@ -98,7 +96,6 @@ public class ReceiptDAO {
         Connection conn = null;
         try {
             conn = ConnectDB.getConnection();
-            // Đã thêm mancc vào câu lệnh UPDATE
             String sql = "UPDATE receipt SET ngaytao=?, nguoitao=?, mancc=?, tongtien=? WHERE mapn=?";
             PreparedStatement ps = conn.prepareStatement(sql);
             
@@ -106,7 +103,7 @@ public class ReceiptDAO {
             ps.setString(2, pn.getNguoiTao());
             ps.setString(3, pn.getMaNCC());
             ps.setInt(4, pn.getTongTien());
-            ps.setString(5, pn.getMaPN()); // Điều kiện WHERE
+            ps.setString(5, pn.getMaPN());
             
             result = ps.executeUpdate();
             System.out.println("Đã cập nhật phiếu nhập: " + pn.getMaPN());

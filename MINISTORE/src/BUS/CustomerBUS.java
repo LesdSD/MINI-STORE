@@ -14,26 +14,21 @@ public class CustomerBUS {
     }
 
     public void docDSKH() {
-        // Luôn đọc mới từ Database để đảm bảo dữ liệu đúng nhất (có ID tự tăng)
         dskh = khDAO.selectAll();
     }
 
     public void them(CustomerDTO kh) {
         khDAO.insert(kh);
-        // SỬA: Sau khi insert xuống DB, đọc lại danh sách ngay lập tức
-        // để lấy được cái ID mà Database vừa tự sinh ra
         docDSKH(); 
     }
 
     public void sua(CustomerDTO kh) {
         khDAO.update(kh);
-        // SỬA: Đọc lại danh sách để cập nhật thông tin mới nhất
         docDSKH();
     }
 
     public void xoa(String maKH) {
         khDAO.delete(maKH);
-        // SỬA: Đọc lại danh sách để loại bỏ dòng vừa xóa
         docDSKH();
     }
     
@@ -57,7 +52,6 @@ public class CustomerBUS {
         return null;
     }
 
-    // Hàm tính % giảm giá (Giữ nguyên)
     public int getPhanTramGiamGia(String loaiKH) {
         if (loaiKH == null) return 0;
         switch (loaiKH.toUpperCase()) {
@@ -68,7 +62,6 @@ public class CustomerBUS {
         }
     }
 
-    // Logic cập nhật chi tiêu (Giữ nguyên)
     public void capNhatChiTieu(String maKH, long tienThanhToan) {
         CustomerDTO kh = getByMaKH(maKH);
         if (kh == null) return;
@@ -77,7 +70,6 @@ public class CustomerBUS {
         kh.setTongChiTieu(tongMoi); 
         khDAO.update(kh); 
         
-        // SỬA: Cập nhật xong cũng reload lại list cho chắc
         docDSKH();
     }
 }
