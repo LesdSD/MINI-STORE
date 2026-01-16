@@ -76,4 +76,4 @@ DAO (Data Access Object): Directly interacts with the Database (CRUD operations)
 🤝 Contribution
 Contributions, bug reports (issues), and Pull Requests are welcome. Let's make this source code even better together!
 
-Made with ❤️ by [Your Name]
+Made with ❤️ by HUYDZ
